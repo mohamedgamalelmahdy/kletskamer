@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kletskamer — oefen je Nederlands</title>
+<meta name="description" content="Gratis chatruimtes om Nederlands te oefenen. Geen account, geen e-mail.">
+<meta name="theme-color" content="#0d1320">
+<style>
+:root{
+  --ink:#0d1320; --ink2:#141d2c; --card:#18222f; --card2:#1e2a3a;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#eef3fa; --muted:#93a2b8; --muted2:#6d7d94;
+  --orange:#ff7a18; --orange2:#ffb166; --green:#39d98a; --teal:#2fd0c5;
+  --blue:#5b9dff; --violet:#b07bff; --red:#ff5f6d;
+  --r:18px; --r2:14px;
+  --sh:0 10px 30px rgba(0,0,0,.35);
+  --font:"Segoe UI","Noto Kufi Arabic","Dubai",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--font); background:var(--ink); color:var(--txt);
+  line-height:1.55; overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 480px at 85% -10%, rgba(255,122,24,.22), transparent 60%),
+    radial-gradient(700px 420px at 0% 8%, rgba(91,157,255,.16), transparent 62%),
+    radial-gradient(700px 500px at 50% 110%, rgba(47,208,197,.10), transparent 60%);
+  background-attachment:fixed;
+}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--orange2)}
+.app{width:100%;max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+.screen{display:none;flex:1;flex-direction:column;min-height:100dvh}
+.screen.on{display:flex}
+.pad{padding:22px 18px 26px}
+.hide{display:none!important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--orange),#ff9a4d 60%,#ffc07a);box-shadow:0 8px 22px rgba(255,122,24,.35)}
+.logo svg{width:24px;height:24px}
+.brand b{font-size:19px;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.3px}
+
+/* ---------- rules ---------- */
+.hero{padding:30px 18px 6px}
+.hero h1{font-size:27px;line-height:1.25;margin:18px 0 8px;letter-spacing:-.3px}
+.hero h1 span{color:var(--orange2)}
+.hero p{margin:0;color:var(--muted);font-size:14.5px}
+.rule{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r2);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));margin-bottom:10px}
+.rule .ic{width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;font-size:16px}
+.rule h3{margin:1px 0 3px;font-size:14.5px}
+.rule p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:var(--r2);font-size:12.5px;color:#cfe0f5;
+  background:rgba(91,157,255,.10);border:1px solid rgba(91,157,255,.28)}
+.note b{color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;
+  border-radius:16px;font-weight:700;font-size:15.5px;letter-spacing:.2px;
+  background:linear-gradient(135deg,var(--orange),#ff9640);color:#1a1005;
+  box-shadow:0 12px 26px rgba(255,122,24,.28);transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:translateY(1px) scale(.995);filter:brightness(1.05)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--txt);box-shadow:none;border:1px solid var(--line2);font-weight:600}
+.btn.sm{padding:11px 14px;font-size:13.5px;border-radius:13px;width:auto}
+.foot{position:sticky;bottom:0;padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(13,19,32,0),rgba(13,19,32,.92) 38%,var(--ink))}
+
+/* ---------- setup ---------- */
+.field{margin:16px 0 0}
+.label{font-size:12.5px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.nickrow{display:flex;gap:8px}
+.input{flex:1;width:100%;padding:14px 15px;border-radius:14px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line2);color:var(--txt);font-size:15.5px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--orange);background:rgba(255,122,24,.07)}
+.input::placeholder{color:var(--muted2)}
+.dice{width:50px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  display:grid;place-items:center;font-size:19px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{padding:12px 10px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  text-align:center;font-size:13.5px;font-weight:600;color:#cfdcee;transition:.15s}
+.chip b{display:block;font-size:14.5px;color:#fff}
+.chip small{color:var(--muted);font-size:11px;font-weight:500}
+.chip.sel{border-color:var(--orange);background:rgba(255,122,24,.14);box-shadow:0 0 0 1px rgba(255,122,24,.4) inset}
+.lang{display:flex;gap:6px;background:rgba(255,255,255,.05);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.lang button{padding:7px 14px;border-radius:9px;font-size:12.5px;color:var(--muted);font-weight:600}
+.lang button.sel{background:rgba(255,255,255,.12);color:#fff}
+
+/* ---------- rooms ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:rgba(13,19,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:#dbe6f5}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(57,217,138,.18)}
+.roomlist{display:flex;flex-direction:column;gap:11px;padding:16px}
+.roomcard{display:flex;align-items:center;gap:13px;padding:15px;border-radius:var(--r);text-align:right;
+  border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  box-shadow:var(--sh);transition:transform .12s,border-color .15s;width:100%}
+.roomcard:active{transform:scale(.99)}
+.roomcard .av{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.roomcard .meta{flex:1;min-width:0}
+.roomcard h3{margin:0;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.roomcard p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.lvl{font-size:10.5px;font-weight:800;padding:2.5px 7px;border-radius:7px;letter-spacing:.3px}
+.cnt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px}
+.cnt b{font-size:16px}
+.cnt small{font-size:10.5px;color:var(--muted)}
+.cnt.live b{color:var(--green)}
+
+/* ---------- room ---------- */
+.chatwrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.roomhead{position:sticky;top:0;z-index:20;padding:12px 14px 10px;background:rgba(13,19,32,.86);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.roomhead .row{display:flex;align-items:center;gap:10px}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#dbe6f5}
+.iconbtn svg{width:18px;height:18px}
+.roomhead h2{margin:0;font-size:16px}
+.roomhead .sub{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.who{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.who::-webkit-scrollbar{display:none}
+.who .u{display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12px;white-space:nowrap;color:#dbe6f5}
+.u .a{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#0d1320}
+.msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:9px;direction:ltr}
+.msg{max-width:86%;align-self:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:16px 16px 16px 5px;padding:9px 12px 8px}
+.msg.me{align-self:flex-end;background:linear-gradient(150deg,rgba(255,122,24,.22),rgba(255,122,24,.10));
+  border-color:rgba(255,122,24,.34);border-radius:16px 16px 5px 16px}
+.msg .h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-bottom:2px;direction:ltr}
+.msg .h b{font-size:12.5px;color:#fff}
+.msg p{margin:0;font-size:14.5px;line-height:1.5;word-break:break-word;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start}
+.msg .t{font-size:10px;color:var(--muted2);margin-inline-start:auto}
+.ice{border:1px dashed rgba(255,177,102,.45);background:rgba(255,122,24,.08);border-radius:var(--r2);
+  padding:12px 14px;margin:4px 0 8px}
+.ice .k{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--orange2);text-transform:uppercase;text-align:left}
+.ice .q{font-size:15px;font-weight:700;margin:3px 0 0;color:#fff;direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ice .a{font-size:12.5px;color:var(--muted);margin-top:3px;text-align:right}
+.sys{align-self:center;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.05);
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
+.composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,19,32,.92);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.composer textarea{flex:1;resize:none;max-height:120px;padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);outline:none;font-size:15px;line-height:1.4}
+.composer textarea:focus{border-color:var(--orange)}
+.send{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--orange),#ff9640);color:#1a1005;box-shadow:0 8px 20px rgba(255,122,24,.3)}
+.send svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#233247;color:#fff;border:1px solid var(--line2);padding:10px 16px;border-radius:12px;
+  font-size:13px;box-shadow:var(--sh);transition:.22s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(5,9,15,.62);backdrop-filter:blur(3px)}
+.sheet.on{display:flex}
+.sheet .box{width:100%;max-width:520px;background:var(--ink2);border:1px solid var(--line2);
+  border-bottom:0;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--sh)}
+.sheet h3{margin:0 0 4px;font-size:16px}
+.sheet p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.sheet .acts{display:flex;flex-direction:column;gap:8px}
+.sheet .acts button{padding:13px;border-radius:13px;font-size:14px;font-weight:600;border:1px solid var(--line2);background:rgba(255,255,255,.05);text-align:center}
+.sheet .acts .danger{color:#ffb4b9;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.1)}
+.sheet .acts .cancel{color:var(--muted);background:none;border-color:transparent}
+@media (min-width:560px){
+  .app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.5);background:rgba(13,19,32,.55)}
+  body{padding:0}
+}
+
+/* ---------- admin ---------- */
+.adm-tabs{display:flex;gap:6px;padding:12px 14px 6px}
+.adm-tab{flex:1;padding:9px 6px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font-size:12.5px;font-weight:700;color:#cbd8ea}
+.adm-tab.sel{background:rgba(255,122,24,.16);border-color:rgba(255,122,24,.5);color:#fff}
+.adm-body{flex:1;overflow-y:auto;padding:6px 14px 24px;direction:ltr}
+.adm-room{padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+.adm-room h4{margin:0 0 6px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.adm-user{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;direction:ltr}
+.adm-user .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e7eef8}
+.adm-user .id{font-size:10px;color:var(--muted2)}
+.mini{padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#dbe6f5;white-space:nowrap}
+.mini.danger{color:#ffb4b9;border-color:rgba(255,95,109,.45);background:rgba(255,95,109,.12)}
+.mini.ok{color:#9ff0c3;border-color:rgba(57,217,138,.45);background:rgba(57,217,138,.12)}
+.adm-msg{padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.adm-msg .mh{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:4px}
+.adm-msg p{margin:0 0 8px;font-size:13.5px;direction:ltr;text-align:left;unicode-bidi:plaintext;word-break:break-word}
+.adm-msg .row{display:flex;gap:6px}
+.gate{display:flex;flex-direction:column;gap:10px;padding:34px 18px}
+.gate h2{margin:0;font-size:21px}
+.gate p{margin:0;color:var(--muted);font-size:13px}
+.links{margin-top:16px}
+.lk-t{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.lk-row{display:flex;gap:8px}
+.lk{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfdcee;font-size:12.5px;font-weight:600;
+  text-decoration:none;transition:.15s}
+.lk:hover{border-color:var(--line2);background:rgba(255,255,255,.07)}
+.lk svg{width:16px;height:16px;flex:0 0 auto}
+.banned-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(255,95,109,.18);border-top:1px solid rgba(255,95,109,.5);color:#ffd7da;padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;font-size:13px;font-weight:600}
+.empty{padding:16px 4px;color:var(--muted);font-size:13px;text-align:center}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ============ 1. RULES ============ -->
+<section id="s-rules" class="screen on">
+  <div class="hero">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4-.9L3 21l1.9-4.6A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></div>
+      <div><b>Kletskamer</b><small data-i="tagline">oefen je Nederlands met anderen</small></div>
+    </div>
+    <h1 data-i="h1">اتكلم <span>هولندي</span> مع ناس زيك.</h1>
+    <p data-i="sub">غرف مفتوحة لكل المستويات. مفيش تسجيل، مفيش إيميل، مفيش بيانات.</p>
+  </div>
+  <div class="pad" style="padding-top:16px">
+    <div class="rule"><div class="ic" style="background:rgba(57,217,138,.14);color:#39d98a">🤝</div>
+      <div><h3 data-i="r1t">احترم اللي معاك</h3><p data-i="r1p">كلنا هنا عشان نتعلم. مفيش سب ولا تنمر ولا سخرية من مستوى حد.</p></div></div>
+    <div class="rule"><div class="ic" style="background:rgba(255,95,109,.14);color:#ff8a93">🚫</div>
+      <div><h3 data-i="r2t">ممنوع الكلام الإباحي والتحرش</h3><p data-i="r2p">أي كلام أو صور جنسية أو تحرش = بلاغ فوري وحظر. الحساب مش موجود أصلاً، فمفيش وش تاني تستخبى وراه.</p></div></div>
+    <div class="rule"><div class="ic" style="background:rgba(91,157,255,.14);color:#8dbaff">🛡️</div>
+      <div><h3 data-i="r3t">بلّغ واحظر بزرار</h3><p data-i="r3p">دوس على أي رسالة → «بلّغ» أو «احظر». الحظر بيمنع كلامه يوصلك تاني في متصفحك.</p></div></div>
+    <div class="note"><b data-i="noteB">بياناتك:</b> <span data-i="noteP">الموقع مش بيسأل عن أي بيانات شخصية، ومتكتبش اسمك الحقيقي ولا رقمك ولا عنوانك.</span></div>
+    <div class="links">
+      <div class="lk-t" data-i="moreT">تعلم أكتر</div>
+      <div class="lk-row">
+        <a class="lk" href="https://www.youtube.com/@BashmohandesDutch" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#ff4d4d"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a class="lk" href="https://mohamedgamalelmahdy.github.io/hollandi500-app/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8dbaff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+          <span data-i="lkApp">التطبيق</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+  <div class="foot"><button class="btn" id="btn-rules-ok" data-i="btnStart">فهمت، يلا نبدأ</button></div>
+</section>
+
+<!-- ============ 2. SETUP ============ -->
+<section id="s-setup" class="screen">
+  <div class="topbar">
+    <div class="logo" style="width:34px;height:34px;border-radius:11px"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4-.9L3 21l1.9-4.6A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
+    <b style="font-size:15px">Kletskamer</b><div class="sp"></div>
+    <div class="lang"><button id="lang-ar" class="sel">عربي</button><button id="lang-en">EN</button></div>
+  </div>
+  <div class="pad">
+    <h2 style="margin:4px 0 4px;font-size:21px" data-i="setupT">اسمك المستعار</h2>
+    <p style="margin:0;color:var(--muted);font-size:13.5px" data-i="setupP">أي اسم من دماغك. مش محتاج حساب، وبإمكانك تغيّره في أي وقت.</p>
+    <div class="field">
+      <div class="label"><span data-i="nickL">الاسم المستعار</span><span style="font-size:11px" data-i="nickH">حد أقصى 18 حرف</span></div>
+      <div class="nickrow">
+        <input id="nick" class="input" maxlength="18" placeholder="Tulp_92" autocomplete="off" spellcheck="false">
+        <button class="dice" id="dice" title="اسم عشوائي">🎲</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label"><span data-i="lvlL">مستواك في الهولندي</span></div>
+      <div class="chips" id="lvlchips">
+        <button class="chip" data-lvl="A0-A1"><b>A0–A1</b><small data-i="lvl1">مبتدئ خالص</small></button>
+        <button class="chip" data-lvl="A2"><b>A2</b><small data-i="lvl2">أساسيات</small></button>
+        <button class="chip" data-lvl="B1"><b>B1</b><small data-i="lvl3">متوسط</small></button>
+        <button class="chip" data-lvl="B2+"><b>B2+</b><small data-i="lvl4">متقدم</small></button>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" id="btn-setup-ok" data-i="btnRooms">يلا ندخل الغرف</button></div>
+</section>
+
+<!-- ============ 3. ROOMS ============ -->
+<section id="s-rooms" class="screen">
+  <div class="topbar">
+    <div class="logo" style="width:34px;height:34px;border-radius:11px"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4-.9L3 21l1.9-4.6A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
+    <div><b style="font-size:15px">Kletskamer</b></div><div class="sp"></div>
+    <span class="pill"><span class="dot"></span><span id="total-online">0</span> <span data-i="online">أونلاين</span></span>
+  </div>
+  <div class="roomlist" id="roomlist"></div>
+  <div class="pad" style="padding-top:0">
+    <div class="note" style="background:rgba(255,255,255,.04);border-color:var(--line)">
+      <span data-i="footNote">مفيش حسابات ولا تتبع. الرسايل بتظهر للي في الغرفة بس، وبتختفي بعد ما تقفل الصفحة.</span>
+      <button id="open-rules" style="text-decoration:underline;color:var(--orange2);font-size:12.5px;font-weight:700" data-i="seeRules">القواعد</button>
+    </div>
+    <button class="btn ghost sm" id="edit-nick" style="width:100%;margin-top:10px" data-i="editNick">تغيير الاسم أو المستوى</button>
+    <div class="links">
+      <div class="lk-t" data-i="moreT">تعلم أكتر</div>
+      <div class="lk-row">
+        <a class="lk" href="https://www.youtube.com/@BashmohandesDutch" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#ff4d4d"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a class="lk" href="https://mohamedgamalelmahdy.github.io/hollandi500-app/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8dbaff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+          <span data-i="lkApp">التطبيق</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 4. ROOM ============ -->
+<section id="s-room" class="screen">
+  <div class="chatwrap">
+    <div class="roomhead">
+      <div class="row">
+        <button class="iconbtn" id="btn-back" aria-label="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div style="flex:1;min-width:0">
+          <h2 id="room-title">—</h2>
+          <div class="sub"><span class="dot"></span><span id="room-sub">0</span></div>
+        </div>
+        <button class="iconbtn" id="btn-leave" aria-label="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5M20 12H9"/><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/></svg></button>
+      </div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="composer">
+      <textarea id="input" rows="1" dir="auto" placeholder="Typ je bericht…" data-i-ph="phMsg"></textarea>
+      <button class="send" id="btn-send" aria-label="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.5c.9-.4.9-1.7 0-2.1L3.4 3.3c-.7-.3-1.5.2-1.5 1v4.9c0 .5.4.9.9 1l12.3 1.3-12.3 1.3c-.5.1-.9.5-.9 1v4.9c0 .8.8 1.3 1.5 1z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+<section id="s-admin" class="screen">
+  <div class="topbar">
+    <div class="logo" style="width:34px;height:34px;border-radius:11px"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4-.9L3 21l1.9-4.6A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
+    <b style="font-size:15px">Kletskamer</b><div class="sp"></div>
+    <span class="pill"><span class="dot"></span><span id="adm-count">0</span></span>
+  </div>
+  <div id="adm-gate" class="gate">
+    <h2>لوحة الإدارة</h2>
+    <p>اكتب كود الدخول.</p>
+    <input id="adm-code" class="input" dir="ltr" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+    <button class="btn" id="adm-login">دخول</button>
+    <div id="adm-err" style="color:#ffb4b9;font-size:12.5px;min-height:18px"></div>
+  </div>
+  <div id="adm-panel" class="hide" style="display:none;flex-direction:column;flex:1;min-height:0">
+    <div class="adm-tabs">
+      <button class="adm-tab sel" data-tab="online">أونلاين</button>
+      <button class="adm-tab" data-tab="msgs">الرسايل</button>
+      <button class="adm-tab" data-tab="bans">المحظورين</button>
+    </div>
+    <div class="adm-body" id="adm-body"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="box" id="sheet-box"></div></div>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var DEMO=/[?&]demo=1/.test(location.search);
+var LANG=localStorage.getItem('kk_lang')||'ar';
+var LVLC={ 'A0-A1':'#39d98a','A2':'#2fd0c5','B1':'#5b9dff','B2+':'#b07bff' };
+var ROOMS=[
+ {k:'pub',  ar:'الغرفة العامة', en:'General room', arD:'كل المستويات', enD:'All levels', icon:'🌍', c:'#5b9dff', lvl:'ALL'},
+ {k:'a01',  ar:'A0–A1', en:'A0–A1', arD:'مبتدئ خالص', enD:'Absolute beginner', icon:'🌱', c:'#39d98a', lvl:'A0-A1'},
+ {k:'a2',   ar:'A2', en:'A2', arD:'أساسيات', enD:'Basics', icon:'📗', c:'#2fd0c5', lvl:'A2'},
+ {k:'b1',   ar:'B1', en:'B1', arD:'متوسط', enD:'Intermediate', icon:'📘', c:'#5b9dff', lvl:'B1'},
+ {k:'b2p',  ar:'B2 وفوق', en:'B2 and up', arD:'متقدم', enD:'Advanced', icon:'🚀', c:'#b07bff', lvl:'B2+'}
+];
+var T={
+ ar:{tagline:'oefen je Nederlands met anderen',h1:'اتكلم <span>هولندي</span> مع ناس زيك.',sub:'غرف مفتوحة لكل المستويات. مفيش تسجيل، مفيش إيميل، مفيش بيانات.',
+  r1t:'احترم اللي معاك',r1p:'كلنا هنا عشان نتعلم. مفيش سب ولا تنمر ولا سخرية من مستوى حد.',
+  r2t:'ممنوع الكلام الإباحي والتحرش',r2p:'أي كلام أو صور جنسية أو تحرش = بلاغ فوري وحظر.',
+  r3t:'بلّغ واحظر بزرار',r3p:'دوس على أي رسالة → «بلّغ» أو «احظر». الحظر بيمنع كلامه يوصلك تاني في متصفحك.',
+  noteB:'بياناتك:',noteP:'الموقع مش بيسأل عن أي بيانات شخصية، ومتكتبش اسمك الحقيقي ولا رقمك ولا عنوانك.',
+  btnStart:'فهمت، يلا نبدأ',setupT:'اسمك المستعار',setupP:'أي اسم من دماغك. مش محتاج حساب، وبإمكانك تغيّره في أي وقت.',
+  nickL:'الاسم المستعار',nickH:'حد أقصى 18 حرف',lvlL:'مستواك في الهولندي',lvl1:'مبتدئ خالص',lvl2:'أساسيات',lvl3:'متوسط',lvl4:'متقدم',
+  btnRooms:'يلا ندخل الغرف',online:'أونلاين',footNote:'مفيش حسابات ولا تتبع. الرسايل بتظهر للي في الغرفة بس، وبتختفي بعد ما تقفل الصفحة.',
+  seeRules:'القواعد',editNick:'تغيير الاسم أو المستوى',moreT:'تعلم أكتر',lkApp:'التطبيق',phMsg:'اكتب رسالتك بالهولندي…',here:'داخل الغرفة',you:'انت',empty:'لسه محدش كتب حاجة. ابدأ انت 👋',
+  report:'بلّغ',block:'احظر',cancel:'إلغاء',msgOpt:'الرسالة من',reportOk:'تم إخفاء الرسالة',blockOk:'تم الحظر — مش هتشوف كلامه تاني',blocked:'محظور',
+  ice:'سؤال دلوقتي',needNick:'اكتب اسم مستعار الأول',leaving:'خرجت من الغرفة',joinRoom:'دخلت الغرفة'},
+ en:{tagline:'practise Dutch with others',h1:'Practise <span>Dutch</span> with people like you.',sub:'Open rooms for every level. No sign-up, no email, no data.',
+  r1t:'Be respectful',r1p:'We are all here to learn. No insults, no mocking anyone\'s level.',
+  r2t:'No sexual content or harassment',r2p:'Sexual talk or images, or harassment, means an instant report and block.',
+  r3t:'Report and block in one tap',r3p:'Tap any message → Report or Block. Blocking keeps them out of your view in this browser.',
+  noteB:'Your data:',noteP:'This site never asks for personal data. Do not type your real name, phone number or address.',
+  btnStart:'Got it, let\'s go',setupT:'Your nickname',setupP:'Anything you like. No account needed, and you can change it anytime.',
+  nickL:'Nickname',nickH:'18 characters max',lvlL:'Your Dutch level',lvl1:'Absolute beginner',lvl2:'Basics',lvl3:'Intermediate',lvl4:'Advanced',
+  btnRooms:'Enter the rooms',online:'online',footNote:'No accounts, no tracking. Messages are only shown to people in the room and vanish when you close the page.',
+  seeRules:'Rules',editNick:'Change nickname or level',moreT:'Learn more',lkApp:'App',phMsg:'Type your message in Dutch…',here:'in the room',you:'you',empty:'Nobody has written yet. Start 👋',
+  report:'Report',block:'Block',cancel:'Cancel',msgOpt:'Message from',reportOk:'Reported and hidden',blockOk:'Blocked — you will not see them again',blocked:'blocked',
+  ice:'Question of the moment',needNick:'Pick a nickname first',leaving:'You left the room',joinRoom:'You joined the room'}
+};
+var ICE=[
+ {q:'Hoe gaat het vandaag met je?',ar:'إزيك النهاردة؟'},
+ {q:'Wat heb je dit weekend gedaan?',ar:'عملت إيه في الويك إند؟'},
+ {q:'Wat is je favoriete Nederlandse woord?',ar:'إيه أحب كلمة هولندية عندك؟'},
+ {q:'Waar kom je vandaan, en hoe is het daar?',ar:'انت منين، وإيه شكل المكان ده؟'},
+ {q:'Wat is het lekkerste eten dat je ooit hebt gegeten?',ar:'أحلى أكل أكلته في حياتك إيه؟'},
+ {q:'Welke film kun je wel tien keer kijken?',ar:'إيه الفيلم اللي تقدر تشوفه عشر مرات؟'},
+ {q:'Wat vind je het moeilijkst aan Nederlands?',ar:'إيه أصعب حاجة في الهولندي بالنسبالك؟'},
+ {q:'Koffie of thee? En hoe drink je dat?',ar:'قهوة ولا شاي؟ وبتشربها إزاي؟'},
+ {q:'Welke stad in Nederland wil je bezoeken?',ar:'إيه المدينة اللي نفسك تزورها في هولندا؟'},
+ {q:'Beschrijf je kamer in drie woorden.',ar:'اوصف أوضتك في ثلاث كلمات.'},
+ {q:'Wat doe je als je niet kunt slapen?',ar:'بتعمل إيه لما ميجيلكش نوم؟'},
+ {q:'Wat wil je dit jaar leren?',ar:'عايز تتعلم إيه السنة دي؟'}
+];
+var state={nick:localStorage.getItem('kk_nick')||'',lvl:localStorage.getItem('kk_lvl')||'',room:null,msgs:[],blocked:JSON.parse(localStorage.getItem('kk_blocked')||'[]')};
+function t(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||k}
+function applyLang(){
+  document.documentElement.lang=LANG; document.documentElement.dir=(LANG==='ar')?'rtl':'ltr';
+  $$('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(T[LANG][k])el.innerHTML=T[LANG][k]});
+  var ta=$('#input'); if(ta) ta.placeholder=t('phMsg');
+  $('#lang-ar').classList.toggle('sel',LANG==='ar'); $('#lang-en').classList.toggle('sel',LANG==='en');
+}
+function show(id){ $$('.screen').forEach(function(s){s.classList.remove('on')}); $('#'+id).classList.add('on'); window.scrollTo(0,0) }
+function toast(m){ var el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('on')},2200) }
+function rnd(n){return Math.floor(Math.random()*n)}
+function newNick(){ var a=['Tulp','Kaas','Fiets','Windmolen','Stroopwafel','Gracht','Molen','Delft','Bitterbal','Klomp','Duin','Regen','Oranje','Bakfiets','Pepernoot'],b=['92','7','23','88','11','45','66','31']; return a[rnd(a.length)]+'_'+b[rnd(b.length)] }
+window.KK={myId:(localStorage.getItem('kk_uid')||('c'+Math.random().toString(36).slice(2,10))),state:state,
+  render:function(){ renderRooms(); if(state.room) renderRoom() },
+  renderMsgs:renderMsgs, toast:toast, peopleIn:function(){return []}};
+localStorage.setItem('kk_uid',window.KK.myId);
+/* ---------- rendering ---------- */
+var counts={pub:0,a01:0,a2:0,b1:0,b2p:0};
+function roomByKey(k){ for(var i=0;i<ROOMS.length;i++) if(ROOMS[i].k===k) return ROOMS[i]; return ROOMS[0] }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+function lvlStyle(l){ var c=LVLC[l]||'#93a2b8'; return 'background:'+c+'22;color:'+c+';border:1px solid '+c+'55' }
+function initials(n){ return (n||'?').trim().slice(0,2).toUpperCase() }
+
+function renderRooms(){
+  var host=$('#roomlist'); host.innerHTML='';
+  var total=0; ROOMS.forEach(function(r){ total+=(counts[r.k]||0) });
+  $('#total-online').textContent=total;
+  ROOMS.forEach(function(r){
+    var n=counts[r.k]||0;
+    var b=document.createElement('button'); b.className='roomcard'; b.setAttribute('data-room',r.k);
+    b.innerHTML='<div class="av" style="background:'+r.c+'22;border:1px solid '+r.c+'44">'+r.icon+'</div>'+
+      '<div class="meta"><h3>'+esc(LANG==='ar'?r.ar:r.en)+'</h3><p>'+esc(LANG==='ar'?r.arD:r.enD)+'</p></div>'+
+      '<div class="cnt '+(n>0?'live':'')+'"><b>'+(n>0?n:'—')+'</b><small>'+t('online')+'</small></div>';
+    host.appendChild(b);
+  });
+  $$('.roomcard').forEach(function(c){ c.addEventListener('click',function(){ openRoom(c.getAttribute('data-room')) }) });
+}
+function renderWho(){
+  var box=$('#who'); box.innerHTML='';
+  var ppl=KK.peopleIn?KK.peopleIn(state.room):[];
+  if(DEMO && !ppl.length) ppl=[{nick:'Lotte',lvl:'B1'},{nick:'Ahmed',lvl:'A2'},{nick:'Sanne',lvl:'B2+'},{nick:state.nick||'Tulp_92',lvl:state.lvl||'A2'}];
+  ppl.forEach(function(p){
+    var d=document.createElement('span'); d.className='u';
+    d.innerHTML='<span class="a" style="'+lvlStyle(p.lvl)+'">'+esc(initials(p.nick))+'</span>'+esc(p.nick);
+    box.appendChild(d);
+  });
+}
+function renderMsgs(){
+  var box=$('#msgs');
+  var atBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<80;
+  box.innerHTML='';
+  var ice=ICE[Math.floor(Date.now()/600000)%ICE.length];
+  var card=document.createElement('div'); card.className='ice';
+  card.innerHTML='<div class="k">'+t('ice')+'</div><div class="q">'+esc(ice.q)+'</div><div class="a">'+esc(LANG==='ar'?ice.ar:ice.q)+'</div>';
+  box.appendChild(card);
+  var list=state.msgs.filter(function(m){ return state.blocked.indexOf(m.id)<0 && state.blocked.indexOf(m.uid)<0 });
+  if(!list.length){ var e=document.createElement('div'); e.className='sys'; e.textContent=t('empty'); box.appendChild(e) }
+  list.forEach(function(m){
+    var me=(m.uid&&m.uid===KK.myId)?true:!!m.me;
+    var d=document.createElement('div'); d.className='msg'+(me?' me':'');
+    var hh=new Date(m.t||Date.now()); var ts=('0'+hh.getHours()).slice(-2)+':'+('0'+hh.getMinutes()).slice(-2);
+    d.innerHTML='<div class="h"><b>'+esc(me?t('you'):m.nick)+'</b>'+
+      (m.lvl?'<span class="lvl" style="'+lvlStyle(m.lvl)+'">'+esc(m.lvl)+'</span>':'')+
+      '<span class="t">'+ts+'</span></div><p>'+esc(m.text)+'</p>';
+    d.addEventListener('click',function(){ msgSheet(m) });
+    box.appendChild(d);
+  });
+  if(atBottom) box.scrollTop=box.scrollHeight;
+}
+function renderRoom(){
+  var r=roomByKey(state.room);
+  $('#room-title').textContent=(LANG==='ar'?r.ar:r.en);
+  var n=counts[state.room]||0;
+  $('#room-sub').textContent=n+' '+t('online')+(r.lvl!=='ALL'?' · '+r.lvl+' · '+(LANG==='ar'?r.arD:r.enD):' · '+(LANG==='ar'?r.arD:r.enD));
+  renderWho(); renderMsgs();
+}
+function openRoom(k){
+  state.room=k; state.msgs=(DEMO&&k==='pub')?KK.demoMsgs.slice():[]; show('s-room'); renderRoom();
+  if(KK.join) KK.join(k);
+  var d=document.createElement('div'); d.className='sys'; d.textContent=t('joinRoom');
+  setTimeout(function(){ if(state.room===k) toast(t('joinRoom')) },10);
+}
+function leaveRoom(){ if(KK.leave) KK.leave(); state.room=null; show('s-rooms'); renderRooms(); toast(t('leaving')) }
+function msgSheet(m){
+  if(m.uid&&m.uid===KK.myId) return;
+  var box=$('#sheet-box');
+  box.innerHTML='<h3>'+t('msgOpt')+' '+esc(m.nick)+'</h3><p>'+esc(m.text.slice(0,90))+'</p><div class="acts">'+
+   '<button class="danger" data-act="report">🚩 '+t('report')+'</button>'+
+   '<button class="danger" data-act="block">🚫 '+t('block')+'</button>'+
+   '<button class="cancel" data-act="cancel">'+t('cancel')+'</button></div>';
+  $('#sheet').classList.add('on');
+  $$('#sheet-box [data-act]').forEach(function(b){ b.addEventListener('click',function(){
+    var a=b.getAttribute('data-act');
+    if(a==='report'){ state.blocked.push(m.id); toast(t('reportOk')) }
+    if(a==='block'){ if(m.uid) state.blocked.push(m.uid); state.blocked.push(m.id); toast(t('blockOk')) }
+    localStorage.setItem('kk_blocked',JSON.stringify(state.blocked));
+    $('#sheet').classList.remove('on'); renderMsgs();
+  })});
+}
+/* ---------- wiring ---------- */
+$('#btn-rules-ok').addEventListener('click',function(){
+  if(!state.nick) state.nick=newNick();
+  $('#nick').value=state.nick;
+  if(state.lvl) $$('#lvlchips .chip').forEach(function(c){ c.classList.toggle('sel',c.getAttribute('data-lvl')===state.lvl) });
+  show('s-setup');
+});
+$('#dice').addEventListener('click',function(){ $('#nick').value=newNick() });
+$$('#lvlchips .chip').forEach(function(c){ c.addEventListener('click',function(){
+  $$('#lvlchips .chip').forEach(function(x){x.classList.remove('sel')}); c.classList.add('sel');
+})});
+$('#btn-setup-ok').addEventListener('click',function(){
+  var n=$('#nick').value.trim();
+  if(n.length<2){ toast(t('needNick')); return }
+  var sel=$('#lvlchips .chip.sel');
+  state.nick=n; state.lvl=sel?sel.getAttribute('data-lvl'):'A2';
+  localStorage.setItem('kk_nick',state.nick); localStorage.setItem('kk_lvl',state.lvl);
+  show('s-rooms'); renderRooms(); if(window.KK.start) window.KK.start();
+});
+$('#edit-nick').addEventListener('click',function(){ $('#nick').value=state.nick; show('s-setup') });
+$('#open-rules').addEventListener('click',function(){ show('s-rules') });
+$('#btn-back').addEventListener('click',leaveRoom);
+$('#btn-leave').addEventListener('click',leaveRoom);
+$('#lang-ar').addEventListener('click',function(){ LANG='ar'; localStorage.setItem('kk_lang','ar'); applyLang(); renderRooms(); if(state.room) renderRoom() });
+$('#lang-en').addEventListener('click',function(){ LANG='en'; localStorage.setItem('kk_lang','en'); applyLang(); renderRooms(); if(state.room) renderRoom() });
+$('#input').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,120)+'px' });
+function send(){
+  var el=$('#input'), v=el.value.trim(); if(!v) return;
+  if(KK.send){ KK.send(v) } else {
+    state.msgs.push({id:'l'+Date.now(),uid:KK.myId,nick:state.nick,lvl:state.lvl,text:v,t:Date.now(),me:true});
+    renderMsgs();
+  }
+  el.value=''; el.style.height='auto';
+}
+$('#btn-send').addEventListener('click',send);
+$('#input').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){ e.preventDefault(); send() } });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') $('#sheet').classList.remove('on') });
+/* ---------- demo preview ---------- */
+if(DEMO){
+  counts={pub:7,a01:4,a2:3,b1:2,b2p:1};
+  state.nick=state.nick||'Tulp_92'; state.lvl=state.lvl||'A2';
+  KK.myId='me-demo';
+  KK.demoMsgs=[
+    {id:'d1',uid:'u1',nick:'Lotte',lvl:'B1',text:'Hoi allemaal! Waar komen jullie vandaan?',t:Date.now()-9*60000},
+    {id:'d2',uid:'u2',nick:'Ahmed',lvl:'A2',text:'Hoi! Ik kom uit Caïro. Ik leer Nederlands.',t:Date.now()-7*60000},
+    {id:'d3',uid:'u3',nick:'Sanne',lvl:'B2+',text:'Wat goed! Hoe lang leer je al?',t:Date.now()-6*60000},
+    {id:'d4',uid:'u2',nick:'Ahmed',lvl:'A2',text:'Bijna een jaar. Ik kijk series met ondertitels.',t:Date.now()-5*60000},
+    {id:'d5',uid:'u1',nick:'Lotte',lvl:'B1',text:'Goed idee. Ik kan je helpen met grammatica als je wil.',t:Date.now()-3*60000},
+    {id:'d6',uid:'me-demo',nick:state.nick,lvl:state.lvl,text:'Dank jullie wel! Ik oefen elke dag een beetje.',t:Date.now()-60000,me:true}
+  ];
+}
+applyLang();
+if(DEMO){ renderRooms(); show('s-rooms') }
+else { renderRooms(); show('s-rules') }
+window.KK._setCounts=function(c){ counts=c; renderRooms(); if(state.room) renderRoom() };
+})();
+</script>
+<script>
+/* Minimal MQTT 3.1.1 client over WebSocket (QoS 0 + LWT + retained). */
+(function (root) {
+  function enc(str) { return new TextEncoder().encode(str) }
+  function varint(n) { var b = []; do { var d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 0x80; b.push(d) } while (n > 0); return b }
+  function u16(n) { return [(n >> 8) & 0xff, n & 0xff] }
+  function str(s) { var e = enc(s); return u16(e.length).concat(Array.from(e)) }
+  function packet(type, flags, body) {
+    var head = [(type << 4) | flags], len = varint(body.length);
+    return new Uint8Array(head.concat(len, body));
+  }
+  function MiniMQTT(url, o) {
+    o = o || {};
+    var ws, buf = new Uint8Array(0), connected = false, pingTimer = null,
+        keepalive = o.keepalive || 45, pid = 1, closedByUser = false, queue = [];
+    function connect() {
+      ws = new WebSocket(url, 'mqtt');
+      ws.binaryType = 'arraybuffer';
+      ws.onopen = function () {
+        var flags = 0x02; // clean session
+        var payload = str(o.clientId || ('mm' + Math.random().toString(16).slice(2, 10)));
+        if (o.will) { flags |= 0x04; if (o.will.retain) flags |= 0x20; payload = payload.concat(str(o.will.topic), str(o.will.message)) }
+        var vh = str('MQTT').concat([4, flags], u16(keepalive));
+        ws.send(packet(1, 0, vh.concat(payload)));
+      };
+      ws.onmessage = function (ev) {
+        var chunk = new Uint8Array(ev.data), merged = new Uint8Array(buf.length + chunk.length);
+        merged.set(buf); merged.set(chunk, buf.length); buf = merged;
+        while (buf.length > 1) {
+          var mul = 1, len = 0, i = 1, d;
+          do { if (i >= buf.length) return; d = buf[i++]; len += (d & 0x7f) * mul; mul *= 128 } while (d & 0x80);
+          if (buf.length < i + len) return;
+          var body = buf.subarray(i, i + len), type = buf[0] >> 4, flags = buf[0] & 0x0f;
+          buf = buf.subarray(i + len);
+          if (type === 2) { connected = true; startPing(); flush(); if (o.onconnect) o.onconnect() }
+          else if (type === 3) {
+            var tlen = (body[0] << 8) | body[1], topic = new TextDecoder().decode(body.subarray(2, 2 + tlen)), off = 2 + tlen;
+            if ((flags & 0x06) > 0) off += 2;
+            var msg = new TextDecoder().decode(body.subarray(off));
+            if (o.onmessage) o.onmessage(topic, msg, !!(flags & 0x01));
+          } else if (type === 9) { if (o.onsuback) o.onsuback() }
+        }
+      };
+      ws.onclose = function () { connected = false; stopPing(); if (!closedByUser && o.onclose) o.onclose() };
+      ws.onerror = function () { if (o.onerror) o.onerror() };
+    }
+    function startPing() { stopPing(); pingTimer = setInterval(function () { if (ws.readyState === 1) ws.send(packet(12, 0, [])) }, Math.max(10, keepalive / 2) * 1000) }
+    function stopPing() { if (pingTimer) { clearInterval(pingTimer); pingTimer = null } }
+    function flush() { var q = queue; queue = []; q.forEach(function (f) { f() }) }
+    function whenReady(f) { if (connected) f(); else queue.push(f) }
+    var api = {
+      connect: connect,
+      subscribe: function (topic) { whenReady(function () { ws.send(packet(8, 2, u16(pid++).concat(str(topic), [0]))) }) },
+      publish: function (topic, message, opt) { opt = opt || {}; whenReady(function () {
+        ws.send(packet(3, opt.retain ? 1 : 0, str(topic).concat(Array.from(enc(message))))) }) },
+      end: function () { closedByUser = true; stopPing(); try { ws.send(packet(14, 0, [])); ws.close() } catch (e) {} },
+      isConnected: function () { return connected }
+    };
+    return api;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = MiniMQTT; else root.MiniMQTT = MiniMQTT;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ---------- live engine: MQTT over WebSocket, nothing stored ---------- */
+(function(){
+"use strict";
+var K=window.KK, S=K.state;
+var NS='kletskamer/v1';
+var BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+var cli=null,bi=0,connected=false,pres={},myRoom=null,seen={},sig='',RECENT=[],BANS={},DEL={};
+var SID=K.myId+'-'+Math.random().toString(36).slice(2,6);
+function now(){return Date.now()}
+function T(k,r){return NS+'/'+k+'/'+r}
+function publishP(){
+  if(!cli||!connected||K.isAdmin) return;
+  cli.publish(T('p',SID), JSON.stringify({u:K.myId,r:S.room||'',n:S.nick||'',l:S.lvl||'',t:now()}), {retain:true});
+}
+function reqHist(room){
+  if(!cli||!connected) return;
+  cli.publish(T('h',room), JSON.stringify({q:'req',to:K.myId,r:room,t:now()}));
+}
+function counts(){
+  var c={pub:0,a01:0,a2:0,b1:0,b2p:0},t=now(),dirty=false;
+  Object.keys(pres).forEach(function(k){
+    var p=pres[k];
+    if(!p||t-(p.t||0)>90000){delete pres[k];dirty=true;return}
+    if(BANS[p.uid]) return;
+    if(c[p.r]!==undefined) c[p.r]++;
+  });
+  return c;
+}
+function people(room){
+  var out=[],t=now();
+  Object.keys(pres).forEach(function(k){
+    var p=pres[k];
+    if(p&&p.r===room&&t-(p.t||0)<=90000&&!BANS[p.uid]) out.push({nick:p.n||'?',lvl:p.l||'',uid:p.uid});
+  });
+  return out;
+}
+function refresh(){
+  var c=counts(), ns=JSON.stringify(c)+'|'+JSON.stringify(people(S.room||''));
+  if(ns===sig) return; sig=ns;
+  if(K.onPresence) K.onPresence();
+  if(K._setCounts) K._setCounts(c);
+}
+function onMsg(topic,msg){
+  var parts=topic.split('/'), kind=parts[parts.length-2], who=parts[parts.length-1], d=null;
+  try{ d=msg?JSON.parse(msg):null }catch(e){ d=null }
+  if(kind==='p'){
+    if(!msg||!d){ delete pres[who] } else { pres[who]={uid:d.u||who,r:d.r,n:d.n,l:d.l,t:d.t||now()} }
+    refresh(); return;
+  }
+  if(!d) return;
+  if(kind==='a'){
+    if(who==='bans'){
+      var arr=[]; try{ arr=msg?JSON.parse(msg)||[]:[] }catch(e){ arr=[] }
+      BANS={}; arr.forEach(function(b){ if(b&&b.uid) BANS[b.uid]=b });
+      if(K.onBans) K.onBans(); refresh(); if(BANS[K.myId]) banned(); else unbanned();
+      return;
+    }
+    if(!d) return;
+    if(d.c==='del'&&d.id){ DEL[d.id]=1; S.msgs=S.msgs.filter(function(m){return m.id!==d.id}); K.renderMsgs(); return; }
+    if(d.c==='ban'&&d.uid){ BANS[d.uid]={uid:d.uid,nick:d.nick||'',t:now()};
+      if(d.uid===K.myId) banned(); if(K.onBans) K.onBans(); refresh(); return; }
+    if(d.c==='unban'&&d.uid){ delete BANS[d.uid];
+      if(d.uid===K.myId) unbanned(); if(K.onBans) K.onBans(); refresh(); return; }
+    return;
+  }
+  if(kind==='m'){
+    var uid=d.u||who;
+    if(d.id&&seen[d.id]) return;
+    if(d.id) seen[d.id]=1;
+    if(DEL[d.id]||BANS[uid]) return;
+    RECENT.push({id:d.id,uid:uid,nick:d.n,lvl:d.l,text:d.x,t:d.t,r:d.r});
+    if(RECENT.length>300) RECENT=RECENT.slice(-300);
+    if(K.onRecent) K.onRecent();
+    if(d.r!==S.room) return;
+    if(S.blocked.indexOf(uid)>=0||S.blocked.indexOf(d.id)>=0) return;
+    S.msgs.push({id:d.id,uid:uid,nick:d.n,lvl:d.l,text:d.x,t:d.t,me:uid===K.myId});
+    if(S.msgs.length>300) S.msgs=S.msgs.slice(-300);
+    K.renderMsgs(); return;
+  }
+  if(kind==='h'){
+    if(d.q==='req'){
+      var mine=S.msgs.filter(function(m){return m.id&&m.uid!==K.myId}).slice(-15);
+      if(mine.length&&cli&&connected) cli.publish(T('h',S.room), JSON.stringify({q:'hist',to:d.to,r:S.room,
+        msgs:mine.map(function(m){return{id:m.id,u:m.uid,n:m.nick,l:m.lvl,x:m.text,t:m.t,r:S.room}})}));
+      return;
+    }
+    if(d.to!==K.myId) return;
+    if(d.q==='hist'){
+      (d.msgs||[]).forEach(function(m){
+        if(!m.id||seen[m.id]) return; seen[m.id]=1;
+        var rr=m.r||S.room;
+        RECENT.push({id:m.id,uid:m.u||'peer',nick:m.n,lvl:m.l,text:m.x,t:m.t,r:rr});
+        if(rr===S.room&&!DEL[m.id]&&!BANS[m.u||'peer']) S.msgs.push({id:m.id,uid:m.u||'peer',nick:m.n,lvl:m.l,text:m.x,t:m.t});
+      });
+      if(RECENT.length>300) RECENT=RECENT.slice(-300);
+      S.msgs.sort(function(a,b){return (a.t||0)-(b.t||0)});
+      K.renderMsgs();
+      if(K.onRecent) K.onRecent();
+    }
+  }
+}
+function connect(){
+  var url=BROKERS[bi%BROKERS.length];
+  try{ if(cli) cli.end() }catch(e){}
+  cli=MiniMQTT(url,{clientId:'kk-'+SID,keepalive:45,
+    will:{topic:T('p',SID),message:'',retain:true},
+    onconnect:function(){ connected=true; cli.subscribe(NS+'/p/+'); cli.subscribe(NS+'/m/+'); cli.subscribe(NS+'/h/+'); cli.subscribe(NS+'/a/+');
+      publishP(); if(myRoom) reqHist(myRoom); if(BANS[K.myId]) banned(); },
+    onmessage:onMsg,
+    onclose:function(){ connected=false; setTimeout(function(){ bi++; connect() },2500) },
+    onerror:function(){}
+  });
+  cli.connect();
+}
+K.start=function(){ if(!cli) connect(); else publishP(); };
+K.join=function(room){ myRoom=room; if(!cli) connect(); publishP(); reqHist(room); };
+K.leave=function(){ myRoom=null; if(cli&&connected) cli.publish(T('p',SID),'',{retain:true}); };
+K.peopleIn=function(room){ return people(room); };
+function banned(){
+  document.body.classList.add('is-banned');
+  if(!document.getElementById('banbar')){
+    var d=document.createElement('div'); d.id='banbar'; d.className='banned-bar';
+    d.textContent='تم حظرك من الكتابة في الغرف.';
+    document.body.appendChild(d);
+  }
+  var c=document.getElementById('input'); if(c){ c.disabled=true; c.placeholder='محظور'; }
+}
+function unbanned(){
+  document.body.classList.remove('is-banned');
+  var b=document.getElementById('banbar'); if(b) b.parentNode.removeChild(b);
+  var c=document.getElementById('input'); if(c){ c.disabled=false; }
+}
+function publishBans(){
+  if(!cli||!connected) return;
+  cli.publish(T('a','bans'), JSON.stringify(Object.keys(BANS).map(function(k){return BANS[k]})), {retain:true});
+}
+K.askHistory=function(){
+  if(!cli||!connected) return;
+  ['pub','a01','a2','b1','b2p'].forEach(function(r){ cli.publish(T('h',r), JSON.stringify({q:'req',to:K.myId,r:r,t:now()})) });
+};
+K.recent=function(){ return RECENT.slice() };
+K.bans=function(){ return Object.keys(BANS).map(function(k){return BANS[k]}) };
+K.allPresence=function(){ return Object.keys(pres).map(function(k){ var p=pres[k]; return {uid:p.uid,nick:p.n,lvl:p.l,room:p.r,t:p.t} }) };
+K.adminDelete=function(id){
+  if(!cli||!connected) return false;
+  DEL[id]=1; S.msgs=S.msgs.filter(function(m){return m.id!==id}); K.renderMsgs();
+  cli.publish(T('a','cmd'), JSON.stringify({c:'del',id:id,t:now()}));
+  return true;
+};
+K.adminBan=function(uid,nick){
+  if(!cli||!connected) return false;
+  BANS[uid]={uid:uid,nick:nick||'',t:now()}; publishBans();
+  cli.publish(T('a','cmd'), JSON.stringify({c:'ban',uid:uid,nick:nick||'',t:now()}));
+  if(uid===K.myId) banned(); if(K.onBans) K.onBans(); refresh();
+  return true;
+};
+K.adminUnban=function(uid){
+  if(!cli||!connected) return false;
+  delete BANS[uid]; publishBans();
+  cli.publish(T('a','cmd'), JSON.stringify({c:'unban',uid:uid,t:now()}));
+  if(uid===K.myId) unbanned(); if(K.onBans) K.onBans(); refresh();
+  return true;
+};
+K.send=function(text){
+  if(BANS[K.myId]){ K.toast('تم حظرك من الكتابة'); return }
+  var id='m'+now().toString(36)+Math.random().toString(36).slice(2,6);
+  seen[id]=1;
+  var m={id:id,uid:K.myId,nick:S.nick,lvl:S.lvl,text:text,t:now(),me:true};
+  S.msgs.push(m); K.renderMsgs();
+  if(cli&&connected) cli.publish(T('m',S.room), JSON.stringify({id:id,u:K.myId,n:S.nick,l:S.lvl,x:text,t:m.t,r:S.room}));
+  else K.toast(document.documentElement.lang==='en'?'Reconnecting… try again in a second':'بيحاول يتوصل… جرّب تاني بعد لحظة');
+};
+setInterval(function(){ if(myRoom&&connected) publishP(); refresh() },25000);
+setInterval(refresh,15000);
+
+})();
+
+</script>
+<script>
+/* ---------- hidden admin panel ---------- */
+(function(){
+"use strict";
+var HASH='b3329868b818d28ed7928e233591f1ec449f4515dd104dc99ff8efb3767afa38';
+var K=window.KK, S=K.state;
+var qs=new URLSearchParams(location.search);
+if(!qs.has('admin')&&location.hash!=='#admin') return;
+var ROOMS=[{k:'pub',n:'العامة'},{k:'a01',n:'A0–A1'},{k:'a2',n:'A2'},{k:'b1',n:'B1'},{k:'b2p',n:'B2+'}];
+var tab='online', unlocked=false;
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(){
+  Array.prototype.forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.remove('on')});
+  $('#s-admin').classList.add('on');
+}
+function roomName(k){ for(var i=0;i<ROOMS.length;i++) if(ROOMS[i].k===k) return ROOMS[i].n; return k||'—' }
+function ts(t){ var d=new Date(t||Date.now()); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }
+function render(){
+  if(!unlocked) return;
+  var body=$('#adm-body'); if(!body) return;
+  var ppl=K.allPresence?K.allPresence():[], bans=K.bans?K.bans():[], msgs=K.recent?K.recent():[];
+  $('#adm-count').textContent=ppl.length;
+  if(tab==='online'){
+    var html='';
+    ROOMS.forEach(function(r){
+      var inRoom=ppl.filter(function(p){return p.room===r.k});
+      html+='<div class="adm-room"><h4><span>'+esc(r.n)+'</span><span class="mini ok">'+inRoom.length+'</span></h4>';
+      if(!inRoom.length) html+='<div class="empty">مفيش حد</div>';
+      inRoom.forEach(function(p){
+        html+='<div class="adm-user"><span class="nm">'+esc(p.nick||'?')+' <span class="id">'+esc(p.lvl||'')+' · '+esc(String(p.uid).slice(0,6))+'</span></span>'+
+          '<button class="mini danger" data-ban="'+esc(p.uid)+'" data-nick="'+esc(p.nick||'')+'">حظر</button></div>';
+      });
+      html+='</div>';
+    });
+    body.innerHTML=html;
+  } else if(tab==='msgs'){
+    var list=msgs.slice().reverse().slice(0,80);
+    var h='';
+    if(!list.length) h='<div class="empty">مفيش رسايل لسه</div>';
+    list.forEach(function(m){
+      h+='<div class="adm-msg"><div class="mh"><b style="color:#fff">'+esc(m.nick||'?')+'</b>'+
+         '<span>'+esc(m.lvl||'')+'</span><span>· '+esc(roomName(m.r))+'</span><span>· '+ts(m.t)+'</span></div>'+
+         '<p>'+esc(m.text)+'</p><div class="row">'+
+         '<button class="mini danger" data-del="'+esc(m.id)+'">امسح</button>'+
+         '<button class="mini" data-ban="'+esc(m.uid)+'" data-nick="'+esc(m.nick||'')+'">حظر</button></div></div>';
+    });
+    body.innerHTML=h;
+  } else {
+    var h2='';
+    if(!bans.length) h2='<div class="empty">مفيش محظورين</div>';
+    bans.forEach(function(b){
+      h2+='<div class="adm-user" style="border-top:0"><span class="nm">'+esc(b.nick||b.uid)+' <span class="id">'+esc(String(b.uid).slice(0,6))+'</span></span>'+
+          '<button class="mini ok" data-unban="'+esc(b.uid)+'">إلغاء الحظر</button></div>';
+    });
+    body.innerHTML=h2;
+  }
+}
+function act(e){
+  var t=e.target; if(!t||t.tagName!=='BUTTON') return;
+  var id=t.getAttribute('data-del'), ban=t.getAttribute('data-ban'), un=t.getAttribute('data-unban');
+  if(id){ K.adminDelete(id); }
+  else if(ban){ K.adminBan(ban, t.getAttribute('data-nick')); }
+  else if(un){ K.adminUnban(un); }
+}
+function unlock(){
+  unlocked=true;
+  $('#adm-gate').style.display='none';
+  var p=$('#adm-panel'); p.classList.remove('hide'); p.style.display='flex';
+  K.isAdmin=true;
+  if(K.start) K.start();
+  if(K.askHistory) K.askHistory();
+  render();
+}
+async function sha(s){
+  var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+}
+show();
+if(sessionStorage.getItem('kk_admin')==='1') unlock();
+$('#adm-login').addEventListener('click',function(){
+  var v=$('#adm-code').value.trim().toUpperCase();
+  sha(v).then(function(h){
+    if(h===HASH){ sessionStorage.setItem('kk_admin','1'); unlock(); }
+    else { $('#adm-err').textContent='كود غلط'; }
+  });
+});
+$('#adm-code').addEventListener('keydown',function(e){ if(e.key==='Enter') $('#adm-login').click() });
+Array.prototype.forEach.call(document.querySelectorAll('.adm-tab'),function(b){
+  b.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.adm-tab'),function(x){x.classList.remove('sel')});
+    b.classList.add('sel'); tab=b.getAttribute('data-tab'); render();
+  });
+});
+document.getElementById('adm-body').addEventListener('click',act);
+K.onRecent=function(){ if(tab==='msgs') render() };
+K.onBans=function(){ if(tab==='bans') render() };
+K.onPresence=function(){ if(tab==='online') render() };
+setInterval(render,4000);
+})();
+
+</script>
+</body>
+</html>
